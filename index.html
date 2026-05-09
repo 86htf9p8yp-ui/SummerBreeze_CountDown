@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown zum Summer Breeze 2026</title>
+    <style>
+        body {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            background: #0b0b0b; /* Tiefschwarz */
+            background-image: radial-gradient(circle, #2a0b0b 0%, #000000 100%);
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .container {
+            text-align: center;
+            border: 2px solid #ff4500; /* Orange-Rot wie glühendes Eisen */
+            padding: 4rem;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.4);
+            border-radius: 5px;
+        }
+        h1 { 
+            font-size: 2.5rem; 
+            color: #ff4500; 
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px #000;
+        }
+        .sub-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #888;
+        }
+        #timer {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: #fff;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .label {
+            font-size: 0.8rem;
+            color: #ff4500;
+            margin-top: 5px;
+        }
+        .footer {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>SUMMER BREEZE 2026</h1>
+    <div class="sub-text">Prepare for Nuclear Blast!</div>
+    
+    <div id="timer">
+        <div class="time-box"><span id="days">00</span><span class="label">Tage</span></div>
+        <div class="time-box"><span id="hours">00</span><span class="label">Stunden</span></div>
+        <div class="time-box"><span id="minutes">00</span><span class="label">Minuten</span></div>
+        <div class="time-box"><span id="seconds">00</span><span class="label">Sekunden</span></div>
+    </div>
+
+    <div class="footer">Dinkelsbühl is calling...</div>
+</div>
+
+<script>
+    function updateCountdown() {
+        // Summer Breeze startet 2026 am 12. August
+        const targetDate = new Date("August 12, 2026 00:00:00").getTime();
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+            document.querySelector(".container").innerHTML = "<h1>IT'S SHOWTIME!</h1><p>See you in the Pit!</p>";
+            return;
+        }
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = d;
+        document.getElementById("hours").innerText = h.toString().padStart(2, '0');
+        document.getElementById("minutes").innerText = m.toString().padStart(2, '0');
+        document.getElementById("seconds").innerText = s.toString().padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+</script>
+
+</body>
+</html>
